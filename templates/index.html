@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -95,6 +96,93 @@
   <div id="about_sec">
 
   </div>
+=======
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC2 Menu Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Food Court 2 Menu</h1>
+        <p class="week-subtitle">{{ week_title }}</p>
+        
+
+        
+        <nav class="view-toggle">
+            <a href="?view=normal" class="btn {% if current_view == 'normal' %}active{% endif %}">Normal Menu</a>
+            <a href="?view=jain" class="btn {% if current_view == 'jain' %}active{% endif %}">Jain Menu</a>
+        </nav>
+    </header>
+
+
+    <main class="menu-container view-{{ current_view }}">    
+        {# ================= NORMAL MENU COLUMN ================= #}
+        {% if current_view in ['normal'] %}
+        <section class="menu-column normal-column">
+            <h2>Standard Menu</h2>
+            {% if normal and normal.menu %}
+                {% for date, day_data in normal.menu.items() %}
+                    <div class="day-card">
+                        <div class="day-header">
+                            <h3>{{ day_data.day }}</h3>
+                            <span class="date-badge">{{ date }}</span>
+                        </div>
+                        <div class="meals-grid">
+                            {% for meal_id, meal in day_data.meals.items() %}
+                                <div class="meal-section {{ meal_id }}">
+                                    <h4>{{ meal_id|capitalize }} <small>({{ meal.startTime }} - {{ meal.endTime }})</small></h4>
+                                    <ul>
+                                        {% for item in meal['items'] %}
+                                            <li>{{ item }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="error-msg">Standard menu data currently unavailable.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {# ================= JAIN MENU COLUMN ================= #}
+        
+        {% if current_view in ['jain'] %}
+        <section class="menu-column jain-column">
+            <h2>Jain Menu</h2>
+            {% if jain and jain.menu %}
+                {% for date, day_data in jain.menu.items() %}
+                    <div class="day-card">
+                        <div class="day-header">
+                            <h3>{{ day_data.day }}</h3>
+                            <span class="date-badge">{{ date }}</span>
+                        </div>
+                        <div class="meals-grid">
+                            {% for meal_id, meal in day_data.meals.items() %}
+                                <div class="meal-section {{ meal_id }}">
+                                    <h4>{{ meal_id|capitalize }} <small>({{ meal.startTime }} - {{ meal.endTime }})</small></h4>
+                                    <ul>
+                                        {% for item in meal['items'] %}
+                                            <li>{{ item }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="error-msg">Jain menu data currently unavailable.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+    </main>
+>>>>>>> 5fb5a46 (site updated)
 
 </body>
 </html>

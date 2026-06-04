@@ -1,0 +1,173 @@
+:root {
+    --bg-color: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --primary: #3182ce;
+    --jain-green: #38a169;
+    --border-color: #e2e8f0;
+    --breakfast-color: #edf2f7;
+    --lunch-color: #feebc8;
+    --snacks-color: #e2e8f0;
+    --dinner-color: #bee3f8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 2rem 1rem;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    color: #1a202c;
+}
+
+.week-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.view-toggle {
+    margin-top: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    margin: 0 0.25rem;
+    text-decoration: none;
+    color: var(--text-main);
+    background-color: #edf2f7;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color);
+}
+
+.btn:hover {
+    background-color: #e2e8f0;
+}
+
+.btn.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.menu-container {
+    display: grid;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-container.view-normal,
+.menu-container.view-jain {
+    grid-template-columns: 1fr;
+    max-width: 800px;
+}
+
+.menu-column h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--primary);
+}
+
+.jain-column h2 {
+    border-bottom-color: var(--jain-green);
+}
+
+.day-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.day-header h3 {
+    font-size: 1.4rem;
+    color: #1a202c;
+}
+
+.date-badge {
+    font-size: 0.85rem;
+    background-color: #edf2f7;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.meals-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.meal-section {
+    padding: 0.8rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--text-muted);
+}
+
+.meal-section.breakfast { border-left-color: #ecc94b; background-color: #fffdf5; }
+.meal-section.lunch { border-left-color: #ed8936; background-color: #fffaf0; }
+.meal-section.snacks { border-left-color: #4a5568; background-color: #f7fafc; }
+.meal-section.dinner { border-left-color: #4299e1; background-color: #ebf8ff; }
+
+.meal-section h4 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: #2d3748;
+}
+
+.meal-section h4 small {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.meal-section ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+}
+
+.meal-section li {
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 0.2rem;
+}
+
+.error-msg {
+    background-color: #fff5f5;
+    color: #c53030;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #fed7d7;
+}

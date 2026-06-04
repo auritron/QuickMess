@@ -1,4 +1,5 @@
 import json
+<<<<<<< HEAD
 from flask import Flask, render_template
 
 app = Flask(__name__)
@@ -24,16 +25,55 @@ def extract_menu(data):
 
     days.sort(key=lambda d: d["date"])
     return days
+=======
+import requests
+from flask import Flask, render_template ,request
+
+app = Flask(__name__)
+
+api_base = "https://tikm.coolstuff.work/api/"
+
+def get_menu(endpoint):
+    
+    params = {"v":"1","week":"","weekStart":"","date":""}
+    
+    try: 
+        r = requests.get(api_base+endpoint,params=params,timeout=5)
+        if(r.status_code==200):
+            data = r.json()
+            return data
+        else: 
+            return None
+    except:
+        return None
+>>>>>>> 5fb5a46 (site updated)
 
 
 @app.route("/")
 def home():
+<<<<<<< HEAD
     with open("menu.json") as f:
         data = json.load(f)
 
     days = extract_menu(data)
     return render_template("index.html", days=days)
 
+=======
+    #In case view does not show in the link, it assigns the default value normal to it
+    #request is not a requests library tool
+    current_view = request.args.get("view","normal")
+
+    normal_data = get_menu("menu")
+    jain_data = get_menu("jain-menu")
+    week_title = "Week-Menu"
+    if normal_data and "week" in normal_data:
+      week_title = normal_data["week"]
+    elif jain_data and "week" in jain_data:
+      week_title = jain_data["week"]
+    
+    print(current_view)
+    return render_template('index.html',normal=normal_data,jain=jain_data,week_title=week_title,current_view=current_view)
+>>>>>>> 5fb5a46 (site updated)
 
 if __name__ == "__main__":
     app.run(debug=True)
